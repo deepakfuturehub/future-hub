@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Future Hub</title>
+<style>
+body {
+  background: linear-gradient(135deg, black, purple);
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  padding-top: 100px;
+}
+  min-height: 100vh;
+background-repeat: no-repeat;
+
+h1 {
+  color: cyan;
+  font-size: 45px;
+}
+
+button {
+  background: blue;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 20px;
+}
+  .logo {
+  background: linear-gradient(45deg, blue, purple);
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  margin: auto;
+  }
+  nav a {
+  color: white;
+  margin: 8px;
+  }
+  a {
+  color: white;
+  }
+  button {
+  background: cyan;
+  color: black;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  cursor: pointer;
+  }
+  nav {
+  background: #17172f;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 20px;
+}
+
+nav a {
+  color: cyan;
+  text-decoration: none;
+  font-size: 16px;
+  margin: 8px;
+  font-weight: bold;
+    }
+</style>
+</head>
+<body>
+  
+  <div class="logo">FH</div>
+<h1>Future Hub</h1>
+  <input type="text" id="search" placeholder="Search here...">
+
+<button onclick="alert('Search: ' + document.getElementById('search').value)">
+Search
+</button>
+  <h2>My Digital World</h2>
+  <p>I am learning website development.</p>
+  <img src="https://picsum.photos/300/200" width="250">
+  <button onclick="welcome()">Join Now</button>
+<p>Welcome to my website!</p>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <nav>
+  <a href="index.html">Home</a>
+  </nav>
+  <a href="#tools" onclick="document.getElementById('tools').hidden=false">Learning</a>
+  
+<button onclick="document.getElementById('tools').hidden = false">
+  Explore Now
+</button>
+  <button onclick="alert('CSS se website ka design badalta hai!')">
+  CSS Lesson
+  </button>
+
+<div id="tools" hidden>
+  <h2>Learning</h2>
+  <button onclick="alert('HTML se website ka structure banta hai!')">
+HTML Lesson
+  </button>
+  <p>Yahan main HTML aur CSS seekhunga.</p>
+</div>
+  <script>
+function welcome() {
+  alert("Welcome to Future Hub!");
+}
+  </script>
+  <h2 id="clock"></h2>
+
+<script>
+function showTime() {
+  document.getElementById("clock").innerHTML =
+  new Date().toLocaleTimeString();
+}
+setInterval(showTime, 1000);
+showTime();
+</script>
+  <div id="dashboard">
+  <h2>My Dashboard</h2>
+  <p>Welcome to your Future Hub Dashboard!</p>
+  <button onclick="alert('HTML Learning')">HTML</button>
+  <button onclick="alert('CSS Learning')">CSS</button>
+  <button onclick="alert('JavaScript Learning')">JavaScript</button>
+  </div>
+  <button onclick="changeTheme()">Change Theme</button>
+
+<script>
+function changeTheme() {
+  document.body.style.background =
+  document.body.style.background === "black"
+  ? "white" : "black";
+
+  document.body.style.color =
+  document.body.style.color === "black"
+  ? "white" : "black";
+}
+</script>
+  <h2>My Calculator</h2>
+
+<input type="number" id="num1" placeholder="First Number">
+
+<input type="number" id="num2" placeholder="Second Number">
+
+<br><br>
+
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">-</button>
+<button onclick="calculate('*')">×</button>
+<button onclick="calculate('/')">÷</button>
+
+<h3 id="result">Result: </h3>
+
+<script>
+function calculate(operator) {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  let result;
+
+  if (operator === '+') result = a + b;
+  if (operator === '-') result = a - b;
+  if (operator === '*') result = a * b;
+  if (operator === '/') {
+    result = b === 0 ? "Cannot divide by zero" : a / b;
+  }
+
+  document.getElementById("result").innerText =
+    "Result: " + result;
+}
+</script>
+  <h2>My Digital Notes</h2>
+
+<textarea id="myNotes"
+placeholder="Write your notes here..."
+rows="6" cols="30"></textarea>
+
+<br><br>
+
+<button onclick="saveNotes()">Save Notes</button>
+
+<p id="noteMessage"></p>
+
+<script>
+function saveNotes() {
+  let notes = document.getElementById("myNotes").value;
+
+  localStorage.setItem("futureNotes", notes);
+
+  document.getElementById("noteMessage").innerText =
+  "Notes Saved Successfully!";
+}
+
+window.onload = function() {
+  document.getElementById("myNotes").value =
+  localStorage.getItem("futureNotes") || "";
+};
+</script>
+  <h2>My To-Do List</h2>
+
+<input type="text" id="taskInput" placeholder="Enter your task">
+
+<button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let task = input.value.trim();
+
+  if (task === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerText = task;
+
+  let btn = document.createElement("button");
+  btn.innerText = "Delete";
+  btn.onclick = function() {
+    li.remove();
+  };
+
+  li.appendChild(btn);
+  document.getElementById("taskList").appendChild(li);
+
+  input.value = "";
+}
+</script>
+  <h2>Digital Clock</h2>
+
+<h1 id="clock">00:00:00</h1>
+
+<script>
+function showTime() {
+  let time = new Date();
+
+  document.getElementById("clock").innerText =
+    time.toLocaleTimeString();
+}
+
+setInterval(showTime, 1000);
+showTime();
+</script>
+  <h2>Password Generator</h2>
+
+<button onclick="generatePassword()">
+Generate Password
+</button>
+
+<p id="password">Your password will appear here</p>
+
+<script>
+function generatePassword() {
+  let chars =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$";
+
+  let password = "";
+
+  for (let i = 0; i < 12; i++) {
+    password += chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  document.getElementById("password").innerText = password;
+}
+    </script>
+  <h2>Age Calculator</h2>
+
+<input type="number" id="birthYear" placeholder="Enter Birth Year (2010)">
+
+<button onclick="calculateAge()">Calculate Age</button>
+
+<h3 id="ageResult"></h3>
+
+<script>
+function calculateAge() {
+  let year = Number(document.getElementById("birthYear").value);
+  let currentYear = new Date().getFullYear();
+
+  if (year < 1900 || year > currentYear) {
+    alert("Please enter a valid year");
+    return;
+  }
+
+  let age = currentYear - year;
+
+  document.getElementById("ageResult").innerText =
+    "Your Age: " + age + " Years (approx.)";
+}
+</script>
+  <h2>🌤️ Weather App</h2>
+
+<input type="text" id="city" placeholder="Enter City Name">
+
+<button onclick="getWeather()">Check Weather</button>
+
+<h3 id="weatherResult">Weather will appear here</h3>
+
+<script>
+async function getWeather() {
+  let city = document.getElementById("city").value.trim();
+  let result = document.getElementById("weatherResult");
+
+  if (!city) {
+    result.innerText = "Please enter a city!";
+    return;
+  }
+
+  result.innerText = "Loading...";
+
+  try {
+    let geo = await fetch(
+      "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(city) + "&count=1"
+    );
+
+    let places = await geo.json();
+
+    if (!places.results) {
+      result.innerText = "City not found!";
+      return;
+    }
+
+    let place = places.results[0];
+
+    let response = await fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=" +
+      place.latitude + "&longitude=" +
+      place.longitude + "&current=temperature_2m,relative_humidity_2m"
+    );
+
+    let data = await response.json();
+
+    result.innerText =
+      "City: " + place.name +
+      "\nTemperature: " + data.current.temperature_2m + "°C" +
+      "\nHumidity: " + data.current.relative_humidity_2m + "%";
+
+  } catch (error) {
+    result.innerText = "Internet connection error!";
+  }
+}
+</script>
+  <h2>Currency Converter</h2>
+
+<input type="number" id="rupees" placeholder="Enter INR">
+
+<button onclick="convertMoney()">Convert to USD</button>
+
+<h3 id="moneyResult"></h3>
+
+<script>
+async function convertMoney() {
+  let amount = Number(document.getElementById("rupees").value);
+  let result = document.getElementById("moneyResult");
+
+  if (amount <= 0) {
+    result.innerText = "Enter a valid amount!";
+    return;
+  }
+
+  result.innerText = "Loading...";
+
+  try {
+    let response = await fetch(
+      "https://open.er-api.com/v6/latest/INR"
+    );
+
+    let data = await response.json();
+    let dollars = amount * data.rates.USD;
+
+    result.innerText =
+      "₹" + amount + " = $" + dollars.toFixed(2);
+  } catch (error) {
+    result.innerText = "Internet connection error!";
+  }
+}
+</script>
+  <h2>QR Code Generator</h2>
+
+<i
+
+<br><br>
+
+<button onclick="generateQR()">Generate QR</button>
+
+<br><br>
+
+<div id="qrResult"></div>
+
+<script>
+function generateQR() {
+  let text = document.getElementById("qrText").value.trim();
+
+  if (text === "") {
+    alert("Please enter text or link!");
+    return;
+  }
+
+  document.getElementById("qrResult").innerHTML =
+    '<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' +
+    encodeURIComponent(text) + '">';
+}
+</script>
+  <h2>🤖 Future Hub AI</h2>
+
+<div id="chatBox" style="background:#222;padding:15px;color:white;min-height:100px;">
+  Hello! I am Future Hub AI.
+</div>
+
+<input type="text" id="userMessage" placeholder="Ask something...">
+
+<button onclick="sendMessage()" style="
+background:linear-gradient(45deg,#7c3aed,#06b6d4);
+color:white;
+padding:12px 22px;
+border:none;
+border-radius:10px;
+font-weight:bold;">
+Send ➤
+</button>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("userMessage");
+  let message = input.value.toLowerCase().trim();
+  let chat = document.getElementById("chatBox");
+
+  if (message === "") return;
+
+  let reply = "Sorry! I don't know that yet.";
+
+  if (message.includes("hello") || message.includes("hi")) {
+    reply = "Hello! Welcome to Future Hub!";
+  } else if (message.includes("name")) {
+    reply = "I am Future Hub AI!";
+  } else if (message.includes("html")) {
+    reply = "HTML is used to create websites.";
+  } else if (message.includes("css")) {
+    reply = "CSS is used to design websites.";
+  } else if (message.includes("javascript")) {
+    reply = "JavaScript makes websites interactive.";
+  }
+
+  chat.innerHTML += "<p>You: " + message + "</p>";
+  chat.innerHTML += "<p>AI: " + reply + "</p>";
+
+  input.value = "";
+}
+</script>
+  <style>
+#chatBox {
+  background: #151525;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  min-height: 180px;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #8b5cf6;
+}
+
+#userMessage {
+  width: 65%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+}
+
+#chatBox p {
+  padding: 10px;
+  border-radius: 10px;
+  background: #292943;
+}
+  </style>
+</body>
+</html>
